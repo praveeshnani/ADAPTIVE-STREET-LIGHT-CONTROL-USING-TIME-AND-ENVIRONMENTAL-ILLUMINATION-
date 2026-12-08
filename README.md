@@ -41,6 +41,7 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 - **Keil uVision:** writing and building the code
 - **Proteus:** simulating the circuit
 - **Flash Magic:** loading the program into the board
+- **Streetlightcode/**
 
 
 
