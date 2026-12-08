@@ -1,2 +1,108 @@
-# ADAPTIVE-STREET-LIGHT-CONTROL-USING-TIME-AND-ENVIRONMENTAL-ILLUMINATION-
-Adaptive street light control system on the LPC2148 ARM7 microcontroller, written in Embedded C. It switches lights automatically using RTC-based ON/OFF scheduling and LDR light sensing, shows live status on a 16x2 LCD, and lets users change settings with a 4x4 keypad through an interrupt-driven menu.
+Adaptive Street Light Control Using Time and Environmental Illumination
+
+
+Objective
+To build a street light system that works automatically using time and surrounding light.
+- Turn lights ON and OFF without manual work.
+- Follow an ON/OFF time set by the user.
+- Detect darkness using a light sensor.
+- Show the system status on an LCD.
+- Save electricity and manpower.
+
+  Introduction
+
+Street lights switched by hand are often left ON in the daytime, which wastes power. This project solves the problem using an LPC2148 microcontroller. It checks the current time and the surrounding light, then decides whether the lights should be ON or OFF.
+
+Features
+- Automatic light control
+- Adjustable ON/OFF schedule, including overnight timings
+- Light sensing using an LDR
+- Live status on LCD
+- Settings menu using a button and keypad.
+
+
+  ## Components
+
+| S.No | Component | Quantity | Purpose |
+|:---:|---|:---:|---|
+| 1 | LPC2148 ARM7 board | 1 | Controls the whole system |
+| 2 | LDR sensor | 1 | Senses surrounding light |
+| 3 | 16x2 LCD | 1 | Displays time and status |
+| 4 | 4x4 keypad | 1 | Enters settings |
+| 5 | Push button | 1 | Opens the menu |
+| 6 | LEDs | 4 | Act as street lights |
+| 7 | Resistors | As required | Limit current and support the LDR |
+| 8 | Power supply | 1 | Powers the board |
+| 9 | USB-UART cable | 1 | Loads the program |
+
+
+
+Software Tools
+- **Embedded C:** programming language
+- **Keil uVision:** writing and building the code
+- **Proteus:** simulating the circuit
+- **Flash Magic:** loading the program into the board
+
+
+
+Block Diagram Explanation
+- **Inputs:** the LDR gives the light level, the keypad gives user values and the button requests the menu.
+- **Controller:** the LPC2148 reads the inputs, checks the time from its built-in clock (RTC) and makes the decision.
+- **Outputs:** the LCD shows the status and the LEDs turn ON or OFF.
+
+
+
+## Circuit Connections Explanation
+| Part | Pins | Explanation |
+|---|---|---|
+| LCD data | P0.8 - P0.15 | Sends characters to the LCD |
+| LCD RS, RW, EN | P0.4, P0.5, P0.6 | Controls the LCD |
+| Keypad rows | P1.16 - P1.19 | Used to scan the keys |
+| Keypad columns | P1.20 - P1.23 | Used to detect the pressed key |
+| LEDs | P1.27 - P1.30 | Street light output |
+| LDR | P0.28 (AD0.1) | Analog light reading |
+| Menu button | P0.16 (EINT0) | Interrupt to open the menu |
+
+
+Working
+1. When powered ON, the LCD shows the project title.
+2. The controller reads the time and the LDR value.
+3. An LDR value from 350 to 900 is treated as dark.
+4. The lights turn ON if the time is within the schedule **or** it is dark.
+5. Otherwise, the lights stay OFF.
+6. The LCD shows the current status.
+7. Pressing the menu button lets the user change settings.
+8. The process repeats continuously.
+
+
+Module Description
+- **RTC module:** keeps the current time.
+- **ADC module:** converts the LDR signal into a number.
+- **LCD module:** displays text and values.
+- **Keypad module:** reads the pressed keys.
+- **Interrupt module:** detects the menu button.
+- **LED module:** switches the street lights.
+
+
+
+Applications
+Roads, highways, college campuses, parks, parking areas and residential colonies.
+
+
+Advantages
+- Reduces manual work
+- Helps save electricity
+- Easy to use
+- Low cost
+- Timings can be changed without reprogramming
+
+Limitations
+- The LDR range must be adjusted for each location.
+- Shade in the daytime can turn the lights ON.
+- LEDs only represent lamps; real lamps need driver or relay circuits.
+
+ Future Scope
+- Dimming lights late at night
+- Motion detection
+- IoT-based monitoring
+- Solar power
