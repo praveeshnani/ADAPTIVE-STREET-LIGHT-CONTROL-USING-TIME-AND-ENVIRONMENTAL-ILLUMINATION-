@@ -1,4 +1,4 @@
-Adaptive Street Light Control Using Time and Environmental Illumination
+ADAPTIVE-STREET-LIGHT-CONTROL-USING-TIME-AND-ENVIRONMENTAL-ILLUMINATION-
 
 
 Objective
