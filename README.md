@@ -55,6 +55,7 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 
 
 ## Circuit Connections Explanation ##
+## 🔌 [Pin Connections](Block_diagram/pin_connections.png)
 | Part | Pins | Explanation |
 |---|---|---|
 | LCD data | P0.8 - P0.15 | Sends characters to the LCD |
