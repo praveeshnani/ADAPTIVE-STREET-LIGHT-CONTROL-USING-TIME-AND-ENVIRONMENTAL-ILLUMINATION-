@@ -1,6 +1,6 @@
 # ADAPTIVE-STREET-LIGHT-CONTROL-USING-TIME-AND-ENVIRONMENTAL-ILLUMINATION #
 
-**Objective**
+## Objective ##
 To build a street light system that works automatically using time and surrounding light.
 - Turn lights ON and OFF without manual work.
 - Follow an ON/OFF time set by the user.
@@ -8,11 +8,11 @@ To build a street light system that works automatically using time and surroundi
 - Show the system status on an LCD.
 - Save electricity and manpower.
 
-  Introduction
+  ## Introduction ##
 
 Street lights switched by hand are often left ON in the daytime, which wastes power. This project solves the problem using an LPC2148 microcontroller. It checks the current time and the surrounding light, then decides whether the lights should be ON or OFF.
 
-Features
+## Features ##
 - Automatic light control
 - Adjustable ON/OFF schedule, including overnight timings
 - Light sensing using an LDR
@@ -20,7 +20,7 @@ Features
 - Settings menu using a button and keypad.
 
 
-  ## Components
+  ## Components ##
 
 | S.No | Component | Quantity | Purpose |
 |:---:|---|:---:|---|
@@ -36,7 +36,7 @@ Features
 
 
 
-Software Tools
+## Software Tools ##
 - **Embedded C:** programming language
 - **Keil uVision:** writing and building the code
 - **Proteus:** simulating the circuit
@@ -44,14 +44,14 @@ Software Tools
 
 
 
-Block Diagram Explanation
+## Block Diagram Explanation ##
 - **Inputs:** the LDR gives the light level, the keypad gives user values and the button requests the menu.
 - **Controller:** the LPC2148 reads the inputs, checks the time from its built-in clock (RTC) and makes the decision.
 - **Outputs:** the LCD shows the status and the LEDs turn ON or OFF.
 
 
 
-## Circuit Connections Explanation
+## Circuit Connections Explanation ##
 | Part | Pins | Explanation |
 |---|---|---|
 | LCD data | P0.8 - P0.15 | Sends characters to the LCD |
@@ -63,7 +63,7 @@ Block Diagram Explanation
 | Menu button | P0.16 (EINT0) | Interrupt to open the menu |
 
 
-Working
+## Working ##
 1. When powered ON, the LCD shows the project title.
 2. The controller reads the time and the LDR value.
 3. An LDR value from 350 to 900 is treated as dark.
@@ -74,7 +74,7 @@ Working
 8. The process repeats continuously.
 
 
-Module Description
+ ## Module Description ##
 - **RTC module:** keeps the current time.
 - **ADC module:** converts the LDR signal into a number.
 - **LCD module:** displays text and values.
@@ -84,23 +84,23 @@ Module Description
 
 
 
-Applications
+ ## Applications ##
 Roads, highways, college campuses, parks, parking areas and residential colonies.
 
 
-Advantages
+ ## Advantages ##
 - Reduces manual work
 - Helps save electricity
 - Easy to use
 - Low cost
 - Timings can be changed without reprogramming
 
-Limitations
+ ## Limitations ##
 - The LDR range must be adjusted for each location.
 - Shade in the daytime can turn the lights ON.
 - LEDs only represent lamps; real lamps need driver or relay circuits.
 
- Future Scope
+## Future Scope ##
 - Dimming lights late at night
 - Motion detection
 - IoT-based monitoring
