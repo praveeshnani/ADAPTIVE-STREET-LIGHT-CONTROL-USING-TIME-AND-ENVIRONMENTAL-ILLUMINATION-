@@ -1,6 +1,5 @@
 ADAPTIVE-STREET-LIGHT-CONTROL-USING-TIME-AND-ENVIRONMENTAL-ILLUMINATION-
 
-
 Objective
 To build a street light system that works automatically using time and surrounding light.
 - Turn lights ON and OFF without manual work.
