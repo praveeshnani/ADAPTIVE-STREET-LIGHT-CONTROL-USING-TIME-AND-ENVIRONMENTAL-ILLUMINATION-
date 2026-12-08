@@ -47,8 +47,7 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 
 
 ## Block Diagram Explanation ##
-## Block Diagram
-![Block Diagram](block_diagram.png)
+## 🧩 [Block Diagram](Block_diagram/block_diagram.png)
 - **Inputs:** the LDR gives the light level, the keypad gives user values and the button requests the menu.
 - **Controller:** the LPC2148 reads the inputs, checks the time from its built-in clock (RTC) and makes the decision.
 - **Outputs:** the LCD shows the status and the LEDs turn ON or OFF.
