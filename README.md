@@ -1,5 +1,4 @@
 # ADAPTIVE-STREET-LIGHT-CONTROL-USING-TIME-AND-ENVIRONMENTAL-ILLUMINATION #
-## 📂 [Streetlight Code](Streetlightcode/)
 
 ## Objective ##
 To build a street light system that works automatically using time and surrounding light.
@@ -47,7 +46,6 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 
 
 ## Block Diagram Explanation ##
-##  [Block Diagram](Block_diagram/block_diagram.png)
 - **Inputs:** the LDR gives the light level, the keypad gives user values and the button requests the menu.
 - **Controller:** the LPC2148 reads the inputs, checks the time from its built-in clock (RTC) and makes the decision.
 - **Outputs:** the LCD shows the status and the LEDs turn ON or OFF.
@@ -55,7 +53,6 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 
 
 ## Circuit Connections Explanation ##
-##  [Pin Connections](Block_diagram/pin_connections.png)
 | Part | Pins | Explanation |
 |---|---|---|
 | LCD data | P0.8 - P0.15 | Sends characters to the LCD |
@@ -67,15 +64,12 @@ Street lights switched by hand are often left ON in the daytime, which wastes po
 | Menu button | P0.16 (EINT0) | Interrupt to open the menu |
 
 
-## Working ##
-1. When powered ON, the LCD shows the project title.
-2. The controller reads the time and the LDR value.
-3. An LDR value from 350 to 900 is treated as dark.
-4. The lights turn ON if the time is within the schedule **or** it is dark.
-5. Otherwise, the lights stay OFF.
-6. The LCD shows the current status.
-7. Pressing the menu button lets the user change settings.
-8. The process repeats continuously.
+## Working #
+The RTC DS1307 provides the current time to the microcontroller through I2C communication. At the same time, the LDR sensor detects the surrounding light. During daytime, the LDR detects more light, and during nighttime, it detects less light.
+The LDR gives an analog voltage to the ADC of the LPC2129. The ADC converts this analog voltage into a digital value. The microcontroller reads this value and also checks the time received from the RTC.
+Based on the time and light conditions, the microcontroller controls the LEDs. During daytime, the street lights remain OFF. During nighttime, the street lights automatically turn ON.
+This process continues repeatedly without manual operation. The main purpose of this project is to save electricity and reduce unnecessary power consumption.
+
 
 
  ## Module Description ##
